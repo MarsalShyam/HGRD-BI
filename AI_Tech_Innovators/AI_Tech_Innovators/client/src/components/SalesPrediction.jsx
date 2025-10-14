@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 const SalesPrediction = () => {
     // Placeholder data for next day prediction
-    const predictionAmount = 25000; 
+    const predictionAmount = 25600; 
     const currentDay = new Date().toLocaleDateString('en-US', { weekday: 'long' });
 
     return (
