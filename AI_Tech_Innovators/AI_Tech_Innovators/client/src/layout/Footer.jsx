@@ -5,7 +5,7 @@ import { FaGithub, FaTwitter, FaLinkedin, FaEnvelope, FaShieldAlt, FaRocket, FaC
 
 const Footer = () => {
     return (
-        <footer className="w-full bg-gradient-to-br from-gray-900 to-indigo-900 text-white mt-auto border-t border-indigo-800">
+        <footer className="w-full bg-slate-950 text-white mt-auto border-t border-white/10">
             <div className="max-w-7xl mx-auto px-6 py-12">
                 {/* Main Footer Content */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -55,7 +55,6 @@ const Footer = () => {
                             </a>
                         </div>
                     </div>
-
                     {/* Product Links */}
                     <div>
                         <h3 className="font-bold text-lg mb-6 text-white flex items-center">

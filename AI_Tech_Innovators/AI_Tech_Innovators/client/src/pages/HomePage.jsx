@@ -1,310 +1,190 @@
-// HomePage.jsx - ENHANCED WITH SLIDER AND PROFESSIONAL DESIGN
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaBrain, FaChartArea, FaBolt, FaRocket, FaSync, FaChevronLeft, FaChevronRight, FaShieldAlt } from 'react-icons/fa';
+import { FaBrain, FaChartBar, FaUpload, FaRocket, FaShieldAlt, FaArrowRight, FaDatabase, FaMagic, FaChartArea } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 
-const featureVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
-
-const slideVariants = {
-    enter: (direction) => ({
-        x: direction > 0 ? 1000 : -1000,
-        opacity: 0
-    }),
-    center: {
-        zIndex: 1,
-        x: 0,
-        opacity: 1
-    },
-    exit: (direction) => ({
-        zIndex: 0,
-        x: direction < 0 ? 1000 : -1000,
-        opacity: 0
-    })
-};
-
-const slides = [
-    {
-        id: 1,
-        title: "AI-Powered Business Intelligence",
-        description: "Transform raw data into actionable insights with our advanced natural language processing",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
-        color: "from-blue-600 to-indigo-700"
-    },
-    {
-        id: 2,
-        title: "Real-Time Data Visualization",
-        description: "Create stunning interactive dashboards and charts in seconds, not hours",
-        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
-        color: "from-purple-600 to-pink-700"
-    },
-    {
-        id: 3,
-        title: "Enterprise-Grade Security",
-        description: "Bank-level security protocols to keep your business data safe and compliant",
-        image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80",
-        color: "from-green-600 to-teal-700"
-    }
-];
-
 const HomePage = () => {
     const { user } = useAuth();
-    const targetRoute = user ? "/app" : "/signin";
-    const [[page, direction], setPage] = useState([0, 0]);
-    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-    const slideIndex = page % slides.length;
-
-    const paginate = (newDirection) => {
-        setIsAutoPlaying(false);
-        setPage([page + newDirection, newDirection]);
-        setTimeout(() => setIsAutoPlaying(true), 5000);
-    };
-
-    useEffect(() => {
-        if (!isAutoPlaying) return;
-        
-        const interval = setInterval(() => {
-            paginate(1);
-        }, 5000);
-
-        return () => clearInterval(interval);
-    }, [isAutoPlaying, page]);
+    const targetRoute = user ? "/app" : "/signup";
 
     return (
-        <main className="flex-1 bg-gradient-to-br from-gray-50 to-indigo-50">
-            {/* Hero Slider Section */}
-            <section className="relative h-screen overflow-hidden">
-                <motion.div
-                    key={page}
-                    custom={direction}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                        x: { type: "spring", stiffness: 300, damping: 30 },
-                        opacity: { duration: 0.2 }
-                    }}
-                    className="absolute inset-0"
+        <main className="flex-1 bg-[#0a0b10] text-slate-100 relative overflow-hidden min-h-screen flex flex-col justify-between">
+            {/* Glowing background radial spots */}
+            <div className="glow-orb w-[500px] h-[500px] bg-indigo-500/10 top-[-10%] left-[-10%]"></div>
+            <div className="glow-orb w-[600px] h-[600px] bg-purple-500/10 bottom-[-20%] right-[-10%]"></div>
+            <div className="glow-orb w-[400px] h-[400px] bg-blue-500/5 top-[30%] left-[50%] -translate-x-1/2"></div>
+
+            {/* Hero Section */}
+            <section className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16 flex-1 flex flex-col lg:flex-row items-center justify-between gap-12">
+                <motion.div 
+                    className="flex-1 space-y-6 text-left max-w-xl lg:max-w-2xl"
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8 }}
                 >
-                    <div className={`absolute inset-0 bg-gradient-to-r ${slides[slideIndex].color} opacity-40`}></div>
-                    <img 
-                        src={slides[slideIndex].image} 
-                        alt={slides[slideIndex].title}
-                        className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-black/40"></div>
+                    <span className="text-xs font-semibold text-indigo-400 uppercase tracking-widest bg-indigo-500/10 px-3.5 py-1.5 rounded-full inline-block border border-indigo-500/20">
+                        ✨ Next-Gen Analytics Platform
+                    </span>
+                    
+                    <h1 className="text-4xl sm:text-6xl font-bold leading-tight tracking-tight">
+                        AI Business Analyst for <span className="gradient-text">Any Dataset</span>
+                    </h1>
+                    
+                    <p className="text-lg text-slate-400 max-w-xl leading-relaxed">
+                        Skip the complex SQL and manual charting. Simply upload any CSV dataset and start conversing with your business data. Ask questions, generate visualizations, and get predictive insights instantly.
+                    </p>
+
+                    <div className="flex flex-wrap gap-4 pt-4">
+                        <Link
+                            to={targetRoute}
+                            className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-indigo-500/20 hover:shadow-indigo-500/40 transition-all duration-300 transform hover:-translate-y-0.5 inline-flex items-center space-x-2 border border-indigo-400/30"
+                        >
+                            <span>{user ? "Go to Dashboard" : "Get Started Free"}</span>
+                            <FaArrowRight className="text-sm" />
+                        </Link>
+                        
+                        {!user && (
+                            <Link
+                                to="/signin"
+                                className="bg-white/5 hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 border border-white/10 hover:border-white/20 inline-flex items-center"
+                            >
+                                Sign In
+                            </Link>
+                        )}
+                    </div>
+
+                    <div className="flex items-center space-x-6 text-xs text-slate-500 pt-6">
+                        <div className="flex items-center space-x-1.5">
+                            <FaShieldAlt className="text-emerald-500" />
+                            <span>SOC 2 Certified</span>
+                        </div>
+                        <div className="flex items-center space-x-1.5">
+                            <span>🔒</span>
+                            <span>GDPR Compliant</span>
+                        </div>
+                        <div className="flex items-center space-x-1.5">
+                            <span>⚡</span>
+                            <span>Universal CSV Parsing</span>
+                        </div>
+                    </div>
                 </motion.div>
 
-                {/* Slide Content */}
-                <div className="relative z-10 h-full flex items-center">
-                    <div className="max-w-6xl mx-auto px-6 text-center text-white">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                        >
-                            <span className="text-sm font-semibold text-indigo-200 uppercase tracking-widest mb-4 block bg-white/10 px-4 py-2 rounded-full inline-block">
-                                ENTERPRISE AI SOLUTIONS
-                            </span>
-                            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                                {slides[slideIndex].title}
-                            </h1>
-                            <p className="text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed">
-                                {slides[slideIndex].description}
-                            </p>
-                            <Link 
-                                to={targetRoute}
-                                className="group bg-white text-gray-900 text-lg font-bold px-12 py-4 rounded-full hover:bg-gray-100 transition-all duration-300 shadow-2xl hover:shadow-3xl inline-flex items-center space-x-3 transform hover:-translate-y-1"
-                            >
-                                <FaRocket className="mr-2 group-hover:scale-110 transition-transform duration-300" />
-                                <span>{user ? "Launch Dashboard" : "Start Free Trial"}</span>
-                            </Link>
-                        </motion.div>
-                    </div>
-                </div>
-
-                {/* Slider Controls */}
-                <button 
-                    onClick={() => paginate(-1)}
-                    className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white p-4 rounded-full transition-all duration-200 backdrop-blur-sm"
+                {/* Hero Dashboard Graphic Mockup */}
+                <motion.div 
+                    className="flex-1 w-full max-w-md lg:max-w-xl relative"
+                    initial={{ opacity: 0, scale: 0.95, y: 30 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                    <FaChevronLeft />
-                </button>
-                <button 
-                    onClick={() => paginate(1)}
-                    className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white p-4 rounded-full transition-all duration-200 backdrop-blur-sm"
-                >
-                    <FaChevronRight />
-                </button>
-
-                {/* Slider Indicators */}
-                <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex space-x-3">
-                    {slides.map((_, index) => (
-                        <button
-                            key={index}
-                            onClick={() => {
-                                const direction = index > slideIndex ? 1 : -1;
-                                setPage([index, direction]);
-                            }}
-                            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                                index === slideIndex 
-                                    ? 'bg-white w-8' 
-                                    : 'bg-white/50 hover:bg-white/80'
-                            }`}
-                        />
-                    ))}
-                </div>
-            </section>
-
-            {/* Stats Section */}
-            <section className="py-16 bg-amber-100">
-                <div className="max-w-6xl mx-auto px-6">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                            className="p-6"
-                        >
-                            <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">99.9%</div>
-                            <div className="text-gray-600 font-medium">Uptime SLA</div>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.1 }}
-                            className="p-6"
-                        >
-                            <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">2.5s</div>
-                            <div className="text-gray-600 font-medium">Avg Response Time</div>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                            className="p-6"
-                        >
-                            <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">500+</div>
-                            <div className="text-gray-600 font-medium">Enterprise Clients</div>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.3 }}
-                            className="p-6"
-                        >
-                            <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">24/7</div>
-                            <div className="text-gray-600 font-medium">AI Support</div>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Features Section */}
-            <section className="py-20 bg-gradient-to-br from-gray-900 to-indigo-900">
-                <div className="max-w-7xl mx-auto px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="text-center mb-16"
-                    >
-                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                            Enterprise-Grade AI Capabilities
-                        </h2>
-                        <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                            Transform your business intelligence with our comprehensive suite of AI-powered tools and analytics
-                        </p>
-                    </motion.div>
-
-                    <div className="grid md:grid-cols-3 gap-8">
-                        {[
-                            {
-                                icon: FaBrain,
-                                title: "Predictive Analytics",
-                                description: "Advanced machine learning models forecast trends and identify opportunities with 95% accuracy",
-                                features: ["Sales Forecasting", "Market Trend Analysis", "Risk Assessment"]
-                            },
-                            {
-                                icon: FaChartArea,
-                                title: "Real-Time Dashboards",
-                                description: "Interactive visualizations that update in real-time with automated insights and alerts",
-                                features: ["Live Data Streams", "Custom Metrics", "Automated Reporting"]
-                            },
-                            {
-                                icon: FaShieldAlt,
-                                title: "Secure Infrastructure",
-                                description: "Enterprise-grade security with end-to-end encryption and compliance certifications",
-                                features: ["SOC 2 Certified", "GDPR Compliant", "Bank-Level Security"]
-                            }
-                        ].map((feature, index) => (
-                            <motion.div
-                                key={feature.title}
-                                className="bg-white/5 backdrop-blur-lg rounded-2xl p-8 border border-white/10 hover:border-indigo-400/30 transition-all duration-300 group hover:transform hover:-translate-y-2"
-                                variants={featureVariants}
-                                initial="hidden"
-                                whileInView="visible"
-                                transition={{ delay: index * 0.2 }}
-                                viewport={{ once: true }}
-                            >
-                                <div className="bg-gradient-to-br from-indigo-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                                    <feature.icon className="text-white text-2xl" />
-                                </div>
-                                <h3 className="text-2xl font-bold text-white mb-4">{feature.title}</h3>
-                                <p className="text-gray-300 mb-6 leading-relaxed">{feature.description}</p>
-                                <ul className="space-y-2">
-                                    {feature.features.map((item, idx) => (
-                                        <li key={idx} className="flex items-center text-gray-300 text-sm">
-                                            <FaBolt className="text-indigo-400 mr-3 text-xs" />
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA Section */}
-            <section className="py-20 bg-gradient-to-r from-indigo-600 to-purple-700">
-                <div className="max-w-4xl mx-auto px-6 text-center">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                            Ready to Transform Your Business?
-                        </h2>
-                        <p className="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">
-                            Join thousands of enterprises that trust HGRD BI for their data intelligence needs
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                            <Link 
-                                to={targetRoute}
-                                className="bg-white text-indigo-600 text-lg font-bold px-8 py-4 rounded-full hover:bg-gray-100 transition-all duration-300 shadow-2xl hover:shadow-3xl inline-flex items-center space-x-3 transform hover:-translate-y-1"
-                            >
-                                <FaRocket className="mr-2" />
-                                <span>{user ? "Go to Dashboard" : "Start Free Trial"}</span>
-                            </Link>
-                            <Link 
-                                to="/contact"
-                                className="border-2 border-white text-white text-lg font-bold px-8 py-4 rounded-full hover:bg-white hover:text-indigo-600 transition-all duration-300 inline-flex items-center space-x-3"
-                            >
-                                <span>Schedule Demo</span>
-                            </Link>
+                    <div className="glass-panel rounded-2xl border border-white/10 p-5 shadow-2xl relative overflow-hidden shadow-indigo-500/5">
+                        {/* Header controls bar */}
+                        <div className="flex items-center justify-between mb-4 border-b border-white/5 pb-3">
+                            <div className="flex space-x-1.5">
+                                <div className="w-2.5 h-2.5 rounded-full bg-red-500/60"></div>
+                                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60"></div>
+                                <div className="w-2.5 h-2.5 rounded-full bg-green-500/60"></div>
+                            </div>
+                            <span className="text-[10px] text-slate-500 font-mono tracking-wider">HGRD_BI_DASHBOARD</span>
                         </div>
-                        <p className="text-indigo-200 text-sm mt-6">
-                            No credit card required • 30-day free trial • Setup in minutes
+
+                        {/* KPI Grid */}
+                        <div className="grid grid-cols-3 gap-3 mb-4">
+                            <div className="bg-slate-900/50 p-3 rounded-xl border border-white/5">
+                                <span className="text-[10px] text-slate-500 block uppercase">Total Revenue</span>
+                                <span className="text-sm font-bold text-white block mt-0.5">$3.42M</span>
+                                <span className="text-[9px] text-emerald-400 block mt-0.5">▲ +12.4%</span>
+                            </div>
+                            <div className="bg-slate-900/50 p-3 rounded-xl border border-white/5">
+                                <span className="text-[10px] text-slate-500 block uppercase">Units Sold</span>
+                                <span className="text-sm font-bold text-white block mt-0.5">85,249</span>
+                                <span className="text-[9px] text-indigo-400 block mt-0.5">▲ +8.1%</span>
+                            </div>
+                            <div className="bg-slate-900/50 p-3 rounded-xl border border-white/5 animate-pulse">
+                                <span className="text-[10px] text-slate-500 block uppercase">AI Confidence</span>
+                                <span className="text-sm font-bold text-indigo-400 block mt-0.5">99.8%</span>
+                                <span className="text-[9px] text-slate-500 block mt-0.5">Model v2.5</span>
+                            </div>
+                        </div>
+
+                        {/* Chart Illustration */}
+                        <div className="bg-slate-950/80 p-4 rounded-xl border border-white/5 h-36 flex flex-col justify-end space-y-2">
+                            <div className="flex justify-between items-end h-full px-2">
+                                <div className="w-6 bg-indigo-500/20 rounded-t h-[40%]"></div>
+                                <div className="w-6 bg-indigo-500/40 rounded-t h-[65%]"></div>
+                                <div className="w-6 bg-indigo-500/65 rounded-t h-[50%]"></div>
+                                <div className="w-6 bg-indigo-500 rounded-t h-[90%] shadow-lg shadow-indigo-500/30"></div>
+                                <div className="w-6 bg-indigo-500/30 rounded-t h-[30%]"></div>
+                            </div>
+                            <div className="flex justify-between text-[8px] text-slate-500 px-1 border-t border-white/5 pt-1.5">
+                                <span>Jan</span>
+                                <span>Feb</span>
+                                <span>Mar</span>
+                                <span>Apr</span>
+                                <span>May</span>
+                            </div>
+                        </div>
+
+                        {/* Chat message mockup */}
+                        <div className="mt-4 bg-slate-900/90 rounded-xl border border-white/10 p-3 flex items-start space-x-2">
+                            <div className="w-5 h-5 rounded-full bg-indigo-500 flex items-center justify-center text-[9px] font-bold text-white mt-0.5">AI</div>
+                            <div>
+                                <p className="text-[10px] text-slate-300 font-medium">Why did revenue increase in April?</p>
+                                <p className="text-[9px] text-indigo-300 mt-1 leading-relaxed">
+                                    April sales rose <strong>25%</strong> driven by the <strong>Laptop</strong> category, peaking in the <strong>East</strong> region.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+            </section>
+
+            {/* Core Features Grid */}
+            <section className="relative z-10 py-20 bg-slate-950/60 border-t border-white/5">
+                <div className="max-w-7xl mx-auto px-6">
+                    <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                        <h2 className="text-2xl sm:text-4xl font-bold">
+                            Engineered for Modern Business Teams
+                        </h2>
+                        <p className="text-slate-400 text-sm sm:text-base">
+                            Everything you need to turn raw columns into dashboard-ready visualizations and strategic recommendations.
                         </p>
-                    </motion.div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {/* Feature 1 */}
+                        <div className="glass-panel p-8 rounded-2xl border border-white/10 space-y-4 hover:border-indigo-500/30 transition-all duration-300">
+                            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                <FaUpload className="text-xl" />
+                            </div>
+                            <h3 className="text-lg font-semibold text-white">Universal CSV Support</h3>
+                            <p className="text-slate-400 text-sm leading-relaxed">
+                                Drop any CSV format. Our engine automatically parses columns, detects numeric/string types, and adapts to your custom fields dynamically.
+                            </p>
+                        </div>
+
+                        {/* Feature 2 */}
+                        <div className="glass-panel p-8 rounded-2xl border border-white/10 space-y-4 hover:border-indigo-500/30 transition-all duration-300">
+                            <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                                <FaBrain className="text-xl" />
+                            </div>
+                            <h3 className="text-lg font-semibold text-white">Schema-Aware LLM</h3>
+                            <p className="text-slate-400 text-sm leading-relaxed">
+                                The AI reads your uploaded schema directly, ensuring all mathematical derivations, aggregations, and business insights are accurately targeted.
+                            </p>
+                        </div>
+
+                        {/* Feature 3 */}
+                        <div className="glass-panel p-8 rounded-2xl border border-white/10 space-y-4 hover:border-indigo-500/30 transition-all duration-300">
+                            <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+                                <FaChartArea className="text-xl" />
+                            </div>
+                            <h3 className="text-lg font-semibold text-white">Instant Data Charts</h3>
+                            <p className="text-slate-400 text-sm leading-relaxed">
+                                Request a chart cut in natural language. The AI parses the request, performs Mongoose queries, and generates a rich Chart.js rendering instantly.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>

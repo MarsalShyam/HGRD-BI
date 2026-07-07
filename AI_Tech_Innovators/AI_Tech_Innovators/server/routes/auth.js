@@ -31,6 +31,10 @@ router.post('/signup', async (req, res) => {
 
         const user = await User.create({ username, email, password });
 
+        // Trigger loading of default data if this is the first registered user
+        const loadData = require('../utils/dataLoader');
+        loadData().catch(err => console.error("Error loading default data during signup:", err));
+
         res.status(201).json({
             message: 'User registered successfully.',
             token: generateToken(user._id),

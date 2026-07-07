@@ -30,7 +30,7 @@ const Header = () => {
     };
 
     return (
-        <header className="w-full bg-gradient-to-r from-gray-900 to-indigo-900 shadow-2xl sticky top-0 z-50 border-b border-indigo-600">
+        <header className="w-full sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-white/10 shadow-2xl">
             <nav className="max-w-7xl mx-auto px-6 py-4">
                 <div className="flex justify-between items-center">
                     {/* Logo */}
@@ -39,14 +39,14 @@ const Header = () => {
                         className="flex items-center space-x-3 group"
                         onClick={closeMobileMenu}
                     >
-                        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl shadow-lg">
+                        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl shadow-lg shadow-indigo-500/20">
                             <FaChartLine className="text-white text-2xl" />
                         </div>
                         <div className="flex flex-col">
                             <span className="text-xl font-bold text-white tracking-tight">
                                 HGRD BI
                             </span>
-                            <span className="text-xs text-indigo-300 font-medium tracking-wide">
+                            <span className="text-xs text-indigo-400 font-medium tracking-wide">
                                 Business Intelligence
                             </span>
                         </div>
@@ -119,14 +119,14 @@ const Header = () => {
                                     </button>
 
                                     {isProfileDropdownOpen && (
-                                        <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl border border-gray-200 py-2 z-50">
-                                            <div className="px-4 py-3 border-b border-gray-100">
-                                                <p className="text-sm font-medium text-gray-900">{user.username}</p>
-                                                <p className="text-xs text-gray-500">{user.email}</p>
+                                        <div className="absolute right-0 mt-2 w-48 bg-slate-900 rounded-xl shadow-2xl border border-white/10 py-2 z-50">
+                                            <div className="px-4 py-3 border-b border-white/10">
+                                                <p className="text-sm font-medium text-slate-100">{user.username}</p>
+                                                <p className="text-xs text-slate-400 truncate">{user.email}</p>
                                             </div>
                                             <button
                                                 onClick={handleSignOut}
-                                                className="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition-colors duration-150 flex items-center space-x-2"
+                                                className="w-full text-left px-4 py-3 text-sm text-red-400 hover:bg-red-950/30 transition-colors duration-150 flex items-center space-x-2"
                                             >
                                                 <FaSignOutAlt className="text-sm" />
                                                 <span>Sign Out</span>

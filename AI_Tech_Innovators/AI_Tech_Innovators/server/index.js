@@ -1,31 +1,29 @@
-// index.js - FINAL
-const path = require('path'); 
-require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') }); 
+// index.js
+require('dotenv').config(); // Load .env from server directory
 
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+
 // --- REQUIRED IMPORTS ---
 const authRoutes = require('./routes/auth'); 
 const apiRoutes = require('./routes/api');   
 const loadData = require('./utils/dataLoader');
-const User = require('./models/User'); 
-const SalesData = require('./models/SalesData'); 
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 const MONGO_URI = process.env.MONGO_URI;
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 
 // Middleware
-app.use(cors({ origin: 'http://localhost:5173' })); 
+app.use(cors({ origin: FRONTEND_URL })); 
 app.use(express.json()); 
 
 // MongoDB Connection
 mongoose.connect(MONGO_URI)
     .then(() => {
         console.log('Connected to MongoDB.');
-        
-        loadData(); 
+        loadData(); // Will load default CSV for first user if present
     })
     .catch(err => {
         console.error('MongoDB connection error:', err);

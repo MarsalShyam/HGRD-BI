@@ -3,7 +3,7 @@ import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios'; // We'll use axios for cleaner API calls (install it later)
 
 const AuthContext = createContext();
-const AUTH_API_URL = 'http://localhost:3001/auth';
+const AUTH_API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/auth`;
 
 // Helper function to set the Authorization header globally
 const setAuthToken = (token) => {
