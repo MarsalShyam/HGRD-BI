@@ -3,6 +3,7 @@ import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FaLock } from 'react-icons/fa';
+import DashboardLayout from '../layout/DashboardLayout';
 
 const ProtectedRoute = () => {
     const { user, isLoading } = useAuth();
@@ -27,9 +28,9 @@ const ProtectedRoute = () => {
             </div>
         );
     }
-    
-    // If logged in, render the child route
-    return <Outlet />; 
+
+    // If logged in, render the dashboard layout
+    return <DashboardLayout />;
 };
 
 export default ProtectedRoute;

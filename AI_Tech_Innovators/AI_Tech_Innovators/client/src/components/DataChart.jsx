@@ -6,19 +6,15 @@ import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Toolti
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 const DataChart = ({ data, chartData }) => {
-    if (!data || !chartData) return null;
-
     const chartDataObject = {
         labels: data.map(item => item.label),
         datasets: [
             {
                 label: chartData.metric,
                 data: data.map(item => item.value),
-                backgroundColor: 'rgba(99, 102, 241, 0.65)',
-                borderColor: 'rgba(99, 102, 241, 1)',
-                borderWidth: 1.5,
-                borderRadius: 6,
-                borderSkipped: false,
+                backgroundColor: 'rgba(79, 70, 229, 0.7)',
+                borderColor: 'rgba(79, 70, 229, 1)',
+                borderWidth: 1,
             },
         ],
     };
@@ -27,36 +23,18 @@ const DataChart = ({ data, chartData }) => {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-            legend: { 
-                position: 'top',
-                labels: {
-                    color: '#9ca3af',
-                    font: { size: 10, family: 'Inter' }
-                }
-            },
-            title: { 
-                display: true, 
-                text: chartData.title || 'Inference Aggregation',
-                color: '#f3f4f6',
-                font: { size: 12, weight: 'bold', family: 'Inter' }
-            },
+            legend: { position: 'top' },
+            title: { display: true, text: chartData.title || 'Data Visualization' },
         },
         scales: {
-            x: {
-                grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                ticks: { color: '#9ca3af', font: { size: 9 } }
-            },
-            y: { 
-                beginAtZero: true,
-                grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                ticks: { color: '#9ca3af', font: { size: 9 } }
-            }
+            y: { beginAtZero: true }
         }
     };
 
     return (
-        <div className="p-4 bg-slate-900/40 border border-white/5 rounded-xl shadow-inner w-full max-w-full">
-            <div className="h-60">
+        <div className="p-4 bg-white border border-gray-200 rounded-lg shadow-xl mt-3 w-full max-w-full">
+            <h4 className="text-sm font-medium mb-3 text-gray-600">Generated Visualization:</h4>
+            <div className="h-64">
                 <Bar data={chartDataObject} options={options} />
             </div>
         </div>

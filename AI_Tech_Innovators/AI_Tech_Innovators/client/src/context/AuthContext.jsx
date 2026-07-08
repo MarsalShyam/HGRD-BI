@@ -38,7 +38,7 @@ export const AuthProvider = ({ children }) => {
         try {
             const response = await axios.post(`${AUTH_API_URL}/signin`, { email, password });
             const { token, userId, username } = response.data;
-            
+
             const userData = { userId, username, email };
 
             // Store token and user data
@@ -48,9 +48,9 @@ export const AuthProvider = ({ children }) => {
             return { success: true };
 
         } catch (error) {
-            return { 
-                success: false, 
-                message: error.response?.data?.message || 'Login failed. Check server.' 
+            return {
+                success: false,
+                message: error.response?.data?.message || 'Login failed. Check server.'
             };
         }
     };
@@ -69,9 +69,9 @@ export const AuthProvider = ({ children }) => {
             return { success: true };
 
         } catch (error) {
-            return { 
-                success: false, 
-                message: error.response?.data?.message || 'Registration failed. User may exist.' 
+            return {
+                success: false,
+                message: error.response?.data?.message || 'Registration failed. User may exist.'
             };
         }
     };

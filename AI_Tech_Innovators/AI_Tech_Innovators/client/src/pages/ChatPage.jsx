@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { FaPaperPlane, FaChartBar, FaLightbulb, FaSignOutAlt, FaUser, FaRobot, FaRegLightbulb, FaRegChartBar, FaHistory } from 'react-icons/fa';
 import axios from 'axios';
-import ChatBubble from '../components/ChatBubble'; 
+import ChatBubble from '../components/ChatBubble';
 import TypingIndicator from '../components/TypingIndicator';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -78,7 +78,7 @@ const ChatPage = () => {
 
     // Initial Welcome Message
     useEffect(() => {
-        const welcomeText = datasetMeta 
+        const welcomeText = datasetMeta
             ? `Welcome back, ${user.username}! I have loaded your active dataset **"${datasetMeta.fileName}"** (${datasetMeta.rowCount.toLocaleString()} rows). I can help you aggregate fields, visualize metrics, and extract business predictions. Ask me anything!`
             : `Welcome back, ${user.username}! I am HGRD BI, your AI Business Analyst. Currently, no custom dataset is loaded. Please upload a CSV file in the **Upload** page to unlock full interactive reporting!`;
 
@@ -95,9 +95,9 @@ const ChatPage = () => {
     // Helper to format history for the Gemini API
     const getHistory = () => {
         return messages
-            .filter(msg => msg.type === 'text') 
+            .filter(msg => msg.type === 'text')
             .map(msg => ({
-                role: msg.isBot ? 'model' : 'user', 
+                role: msg.isBot ? 'model' : 'user',
                 parts: [{ text: msg.message }]
             }));
     };
@@ -107,8 +107,8 @@ const ChatPage = () => {
         if (!finalQuery || isLoading) return;
 
         const userMessage = { id: Date.now(), message: finalQuery, isBot: false, type: 'text' };
-        const historyToSend = getHistory(); 
-        
+        const historyToSend = getHistory();
+
         setMessages(prev => [...prev, userMessage]);
         setInput('');
         setIsLoading(true);
@@ -116,43 +116,43 @@ const ChatPage = () => {
         try {
             const response = await fetch(API_URL, {
                 method: 'POST',
-                headers: { 
+                headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${localStorage.getItem('userToken')}` 
+                    'Authorization': `Bearer ${localStorage.getItem('userToken')}`
                 },
-                body: JSON.stringify({ 
-                    query: finalQuery, 
+                body: JSON.stringify({
+                    query: finalQuery,
                     history: historyToSend,
                 }),
             });
 
             if (!response.ok) {
                 if (response.status === 401) {
-                     throw new Error('Unauthorized. Session expired.');
+                    throw new Error('Unauthorized. Session expired.');
                 }
                 throw new Error('Network response was not ok');
             }
 
             const botResponse = await response.json();
-            
+
             let finalMessageType = botResponse.type || 'text';
             let finalMessage = botResponse.message || "I'm sorry, I couldn't process that request. Please try rephrasing.";
-            
+
             setMessages(prev => [...prev, {
                 id: Date.now() + 1,
                 isBot: true,
-                message: finalMessage, 
-                type: finalMessageType, 
-                data: botResponse.data, 
-                chartData: botResponse.chartData 
+                message: finalMessage,
+                type: finalMessageType,
+                data: botResponse.data,
+                chartData: botResponse.chartData
             }]);
 
         } catch (error) {
             console.error("Error sending message:", error);
-            const errorMessage = error.message.includes('Unauthorized') 
-                     ? "Session expired. Please sign in again." 
-                     : "Failed to connect to HGRD AI API services. Make sure backend is running.";
-            
+            const errorMessage = error.message.includes('Unauthorized')
+                ? "Session expired. Please sign in again."
+                : "Failed to connect to HGRD AI API services. Make sure backend is running.";
+
             setMessages(prev => [...prev, {
                 id: Date.now() + 1,
                 isBot: true,
@@ -188,26 +188,23 @@ const ChatPage = () => {
     };
 
     return (
-        <main className="flex-1 flex bg-[#0a0b10] text-slate-100 min-h-[calc(100vh-70px)] relative overflow-hidden">
-            {/* Background glowing effects */}
-            <div className="glow-orb w-[400px] h-[400px] bg-indigo-500/5 top-[10%] left-[20%]"></div>
-
-            <div className="flex w-full max-w-7xl mx-auto relative z-10">
+        <main className="flex-1 flex bg-gradient-to-br from-gray-50 to-indigo-50 min-h-[calc(100vh-70px)]">
+            <div className="flex w-full max-w-7xl mx-auto h-[calc(100vh-70px)]">
                 {/* Left Sidebar (Dataset Details & Suggestions) */}
-                <motion.div 
-                    className="hidden lg:flex w-80 bg-slate-950/40 border-r border-white/5 flex-col p-6 space-y-6"
-                    initial={{ x: -20, opacity: 0 }}
+                <motion.div
+                    className="hidden lg:flex w-80 bg-white border-r border-gray-200 flex-col p-6 space-y-6"
+                    initial={{ x: -50, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ duration: 0.5 }}
                 >
                     {/* Header */}
-                    <div className="flex items-center space-x-2 pb-4 border-b border-white/5">
-                        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl text-white">
-                            <FaChartBar className="text-sm" />
+                    <div className="flex items-center space-x-3 pb-4 border-b border-gray-200">
+                        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl text-white shadow-md">
+                            <FaChartBar className="text-base" />
                         </div>
                         <div>
-                            <h2 className="text-sm font-bold text-white">AI Data Analyst</h2>
-                            <p className="text-[10px] text-slate-400">Context-Aware Inference</p>
+                            <h2 className="text-sm font-bold text-gray-900">AI Data Analyst</h2>
+                            <p className="text-[10px] text-gray-500">Context-Aware Inference</p>
                         </div>
                     </div>
 
@@ -216,8 +213,8 @@ const ChatPage = () => {
 
                     {/* Dynamic Suggestions */}
                     <div className="flex-1 flex flex-col justify-end">
-                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center space-x-1.5">
-                            <FaRegLightbulb className="text-indigo-400 text-xs" />
+                        <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center space-x-1.5">
+                            <FaRegLightbulb className="text-indigo-500 text-xs" />
                             <span>Try Asking</span>
                         </h3>
                         <div className="space-y-2">
@@ -225,7 +222,7 @@ const ChatPage = () => {
                                 <motion.button
                                     key={index}
                                     onClick={() => handleSuggestionClick(suggestion)}
-                                    className="w-full text-left px-3.5 py-3 text-xs text-slate-300 bg-slate-900/50 hover:bg-indigo-500/10 hover:text-white rounded-xl transition-all duration-200 border border-white/5 hover:border-indigo-500/20 text-ellipsis overflow-hidden"
+                                    className="w-full text-left px-3.5 py-3 text-xs text-gray-700 bg-gray-50 hover:bg-indigo-50 hover:text-indigo-700 rounded-xl transition-all duration-200 border border-gray-200 hover:border-indigo-300 text-ellipsis overflow-hidden font-medium"
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                 >
@@ -237,33 +234,33 @@ const ChatPage = () => {
                 </motion.div>
 
                 {/* Main Chat Area */}
-                <div className="flex-1 flex flex-col h-[calc(100vh-70px)] bg-slate-950/20">
+                <div className="flex-1 flex flex-col h-[calc(100vh-70px)] bg-slate-50/30">
                     {/* Chat Header */}
-                    <div className="bg-slate-950/50 border-b border-white/5 p-4 flex justify-between items-center shadow-lg backdrop-blur-md">
+                    <div className="bg-white border-b border-gray-200 p-4 flex justify-between items-center shadow-sm">
                         <div className="flex items-center space-x-3">
                             <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2.5 rounded-xl shadow-lg text-white">
                                 <FaRobot className="text-lg" />
                             </div>
                             <div>
-                                <h1 className="text-base font-bold text-white">HGRD BI Assistant</h1>
-                                <p className="text-[10px] text-slate-400">Powered by Gemini 2.5 Flash</p>
+                                <h1 className="text-base font-bold text-gray-900">HGRD BI Assistant</h1>
+                                <p className="text-[10px] text-gray-500 font-medium">Powered by Gemini 2.5 Flash</p>
                             </div>
                         </div>
-                        <button 
+                        <button
                             onClick={clearChat}
-                            className="px-3.5 py-2 bg-slate-900 border border-white/5 text-xs text-slate-300 hover:text-white hover:border-white/10 rounded-xl transition-all"
+                            className="px-3.5 py-2 bg-white border border-gray-200 text-xs text-gray-600 hover:text-gray-900 rounded-xl transition-all hover:shadow-sm"
                         >
                             Clear Chat
                         </button>
                     </div>
 
                     {/* Chat Messages Window */}
-                    <div 
-                        ref={chatWindowRef} 
+                    <div
+                        ref={chatWindowRef}
                         className="flex-1 p-6 overflow-y-auto chat-container"
                     >
                         <div className="max-w-4xl mx-auto space-y-6">
-                            {messages.map((msg, index) => (
+                            {messages.map((msg) => (
                                 <ChatBubble key={msg.id} {...msg} />
                             ))}
                             {isLoading && <TypingIndicator />}
@@ -271,7 +268,7 @@ const ChatPage = () => {
                     </div>
 
                     {/* Input Area */}
-                    <div className="p-6 bg-slate-950/60 border-t border-white/5 shadow-2xl backdrop-blur-md">
+                    <div className="p-6 bg-white border-t border-gray-200 shadow-md">
                         <div className="max-w-4xl mx-auto">
                             <form onSubmit={handleSubmit} className="flex space-x-3">
                                 <div className="flex-1 relative">
@@ -279,19 +276,18 @@ const ChatPage = () => {
                                         type="text"
                                         value={input}
                                         onChange={(e) => setInput(e.target.value)}
-                                        className="w-full p-4 pl-5 pr-12 bg-slate-900 border border-white/5 rounded-xl focus:outline-none focus:ring-1 focus:ring-indigo-500 text-sm text-slate-100 placeholder-slate-500"
-                                        placeholder={isLoading ? "Inference models computing..." : "Ask a question about your columns, metrics, or insights..."}
+                                        className="w-full p-4 pl-5 pr-12 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm text-gray-800 placeholder-gray-400"
+                                        placeholder={isLoading ? "Analyzing dataset..." : "Ask a question about your columns, metrics, or insights..."}
                                         disabled={isLoading || !user}
                                     />
-                                    <FaLightbulb className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-500 text-lg" />
+                                    <FaLightbulb className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg" />
                                 </div>
                                 <motion.button
                                     type="submit"
-                                    className={`p-4 rounded-xl text-white transition-all duration-300 shadow-lg flex items-center justify-center ${
-                                        isLoading || !user || !input.trim()
-                                            ? 'bg-slate-800 text-slate-600 cursor-not-allowed border border-white/5' 
-                                            : 'bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700'
-                                    }`}
+                                    className={`p-4 rounded-xl text-white transition-all duration-300 shadow-lg flex items-center justify-center ${isLoading || !user || !input.trim()
+                                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed border border-gray-200'
+                                        : 'bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700'
+                                        }`}
                                     disabled={isLoading || !user || !input.trim()}
                                     whileHover={(!isLoading && user && input.trim()) ? { scale: 1.05 } : {}}
                                     whileTap={(!isLoading && user && input.trim()) ? { scale: 0.95 } : {}}
@@ -299,7 +295,7 @@ const ChatPage = () => {
                                     <FaPaperPlane className="text-sm" />
                                 </motion.button>
                             </form>
-                            
+
                             {/* Mobile Quick Suggestions */}
                             {!isLoading && input.length === 0 && (
                                 <div className="mt-3.5 flex flex-wrap gap-2 lg:hidden">
@@ -307,7 +303,7 @@ const ChatPage = () => {
                                         <button
                                             key={index}
                                             onClick={() => handleSuggestionClick(suggestion)}
-                                            className="px-3.5 py-2 text-xs bg-slate-900 border border-white/5 text-slate-300 rounded-full hover:bg-indigo-500/10 hover:text-white transition-all"
+                                            className="px-3.5 py-2 text-xs bg-white border border-gray-200 text-gray-600 rounded-full hover:bg-indigo-50 transition-all"
                                         >
                                             {suggestion}
                                         </button>

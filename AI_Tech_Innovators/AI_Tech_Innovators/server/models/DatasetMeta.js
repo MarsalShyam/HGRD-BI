@@ -2,9 +2,9 @@
 const mongoose = require('mongoose');
 
 const datasetMetaSchema = new mongoose.Schema({
-    userId: { 
-        type: mongoose.Schema.Types.ObjectId, 
-        ref: 'User', 
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
         required: true,
         unique: true // One active dataset meta per user
     },

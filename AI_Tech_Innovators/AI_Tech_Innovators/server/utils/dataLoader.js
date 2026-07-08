@@ -27,14 +27,14 @@ const loadData = async () => {
 
         console.log(`Loading default sales data for user ${defaultUser.username}...`);
         const filePath = path.join(__dirname, '../data/sales_data.csv');
-        
+
         if (!fs.existsSync(filePath)) {
             console.warn(`Default CSV file not found at ${filePath}. Skipping default data load.`);
             return;
         }
 
         const results = [];
-        
+
         fs.createReadStream(filePath)
             .pipe(csv())
             .on('data', (row) => {

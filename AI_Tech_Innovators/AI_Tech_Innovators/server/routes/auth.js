@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User'); // User model is needed here
 
 // JWT_SECRET must be added to your .env file!
-const JWT_SECRET = process.env.JWT_SECRET; 
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Helper function to generate a JWT token
 const generateToken = (id) => {

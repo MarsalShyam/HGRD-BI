@@ -6,8 +6,8 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 
 // --- REQUIRED IMPORTS ---
-const authRoutes = require('./routes/auth'); 
-const apiRoutes = require('./routes/api');   
+const authRoutes = require('./routes/auth');
+const apiRoutes = require('./routes/api');
 const loadData = require('./utils/dataLoader');
 
 const app = express();
@@ -16,8 +16,8 @@ const MONGO_URI = process.env.MONGO_URI;
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 
 // Middleware
-app.use(cors({ origin: FRONTEND_URL })); 
-app.use(express.json()); 
+app.use(cors({ origin: FRONTEND_URL }));
+app.use(express.json());
 
 // MongoDB Connection
 mongoose.connect(MONGO_URI)

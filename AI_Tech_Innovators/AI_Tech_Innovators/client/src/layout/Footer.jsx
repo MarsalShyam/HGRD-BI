@@ -5,7 +5,7 @@ import { FaGithub, FaTwitter, FaLinkedin, FaEnvelope, FaShieldAlt, FaRocket, FaC
 
 const Footer = () => {
     return (
-        <footer className="w-full bg-slate-950 text-white mt-auto border-t border-white/10">
+        <footer className="w-full bg-gradient-to-br from-gray-900 to-indigo-900 text-white mt-auto border-t border-indigo-800">
             <div className="max-w-7xl mx-auto px-6 py-12">
                 {/* Main Footer Content */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -25,30 +25,30 @@ const Footer = () => {
                             </div>
                         </Link>
                         <p className="text-gray-300 mb-6 max-w-md leading-relaxed">
-                            Transforming business data into actionable insights with cutting-edge AI technology. 
+                            Transforming business data into actionable insights with cutting-edge AI technology.
                             Trusted by Fortune 500 companies worldwide.
                         </p>
                         <div className="flex space-x-4">
-                            <a 
-                                href="#" 
+                            <a
+                                href="#"
                                 className="bg-white/10 hover:bg-white/20 p-3 rounded-xl transition-all duration-200 transform hover:-translate-y-1 border border-white/10 hover:border-indigo-400/30"
                             >
                                 <FaTwitter className="text-indigo-300 hover:text-white transition-colors duration-200" />
                             </a>
-                            <a 
-                                href="#" 
+                            <a
+                                href="#"
                                 className="bg-white/10 hover:bg-white/20 p-3 rounded-xl transition-all duration-200 transform hover:-translate-y-1 border border-white/10 hover:border-indigo-400/30"
                             >
                                 <FaLinkedin className="text-indigo-300 hover:text-white transition-colors duration-200" />
                             </a>
-                            <a 
-                                href="#" 
+                            <a
+                                href="#"
                                 className="bg-white/10 hover:bg-white/20 p-3 rounded-xl transition-all duration-200 transform hover:-translate-y-1 border border-white/10 hover:border-indigo-400/30"
                             >
                                 <FaGithub className="text-indigo-300 hover:text-white transition-colors duration-200" />
                             </a>
-                            <a 
-                                href="mailto:contact@hgrdbi.com" 
+                            <a
+                                href="mailto:contact@hgrdbi.com"
                                 className="bg-white/10 hover:bg-white/20 p-3 rounded-xl transition-all duration-200 transform hover:-translate-y-1 border border-white/10 hover:border-indigo-400/30"
                             >
                                 <FaEnvelope className="text-indigo-300 hover:text-white transition-colors duration-200" />
@@ -64,7 +64,7 @@ const Footer = () => {
                         <ul className="space-y-3">
                             {['AI Chatbot', 'Dashboards', 'Analytics', 'Predictions', 'Reports'].map((item) => (
                                 <li key={item}>
-                                    <Link 
+                                    <Link
                                         to={`/features/${item.toLowerCase()}`}
                                         className="text-gray-300 hover:text-white transition-colors duration-200 hover:translate-x-1 transform inline-block"
                                     >
@@ -84,7 +84,7 @@ const Footer = () => {
                         <ul className="space-y-3">
                             {['About Us', 'Careers', 'Security', 'Compliance', 'Contact'].map((item) => (
                                 <li key={item}>
-                                    <Link 
+                                    <Link
                                         to={`/${item.toLowerCase().replace(' ', '-')}`}
                                         className="text-gray-300 hover:text-white transition-colors duration-200 hover:translate-x-1 transform inline-block"
                                     >
