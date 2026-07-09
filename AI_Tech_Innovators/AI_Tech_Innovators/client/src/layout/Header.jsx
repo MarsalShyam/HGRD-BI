@@ -43,7 +43,7 @@ const Header = () => {
     ];
 
     return (
-        <header className="w-full bg-gradient-to-r from-gray-900 to-indigo-900 shadow-2xl sticky top-0 z-50 border-b border-indigo-600">
+        <header className="w-full bg-black shadow-2xl sticky top-0 z-50 border-b border-indigo-600">
             <nav className="max-w-7xl mx-auto px-6 py-4">
                 <div className="flex justify-between items-center w-full">
 

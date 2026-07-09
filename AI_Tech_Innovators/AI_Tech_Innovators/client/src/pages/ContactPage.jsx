@@ -34,14 +34,14 @@ const ContactPage = () => {
                                 <FaPhone className="text-indigo-600 text-lg mt-1" />
                                 <div>
                                     <h4 className="font-bold text-gray-900 text-sm">Call Support</h4>
-                                    <p className="text-xs text-gray-600 mt-1">+1 (555) 019-2834</p>
+                                    <p className="text-xs text-gray-600 mt-1">+91 88044 51252</p>
                                 </div>
                             </div>
                             <div className="flex items-start space-x-4">
                                 <FaMapMarkerAlt className="text-indigo-600 text-lg mt-1" />
                                 <div>
                                     <h4 className="font-bold text-gray-900 text-sm">HQ Office</h4>
-                                    <p className="text-xs text-gray-600 mt-1">100 Pine Street, San Francisco, CA</p>
+                                    <p className="text-xs text-gray-600 mt-1">Gnanamani College Of Technology, Tamilnadu</p>
                                 </div>
                             </div>
                         </div>
