@@ -13,9 +13,41 @@
 
 ## 🚀 Live Demo & Visuals
 
-| Dashboard Overview (Dark Theme) | AI Analytical Chat |
-| :---: | :---: |
-| ![Dashboard Placeholder](https://placehold.co/600x400/0a0f1d/ffffff?text=HGRD+BI+Dashboard+Glow+UI) | ![Chat Placeholder](https://placehold.co/600x400/0a0f1d/ffffff?text=Gemini+AI+Chatbot+Interface) |
+---
+
+## 📸 Screenshots
+
+<div align="center">
+
+### 🌐 Web Application Preview
+
+| 🏠 Landing Page | 📊 Analytics Dashboard |
+|:---:|:---:|
+| ![Landing Page](./client/public/hero.png) | ![Dashboard](./client/public/dashboard.png) |
+
+| 📈 Interactive Charts | 📤 Dataset Upload |
+|:---:|:---:|
+| ![Graph Dashboard](./client/public/dashboard2.png) | ![Upload Dataset](./client/public/uploadData.png) |
+
+---
+
+### 📑 Reports & Insights
+
+| 📋 Report Overview | 📥 Report Export |
+|:---:|:---:|
+| ![Report Page](./client/public/report.png) | ![Report Download](./client/public/report-download.png) |
+
+---
+
+### 🤖 AI & User Settings
+
+| 💬 AI Chatbot Assistant | ⚙️ Account Settings |
+|:---:|:---:|
+| ![AI Chatbot](./client/public/chatpage.png) | ![Account Settings](./client/public/account-setting.png) |
+
+</div>
+
+---
 
 *   **Production Deployment URL:** `https://hgrd-bi.vercel.app` 
 *   **API Gateway URL:** `https://hgrd-bi.onrender.com` 
