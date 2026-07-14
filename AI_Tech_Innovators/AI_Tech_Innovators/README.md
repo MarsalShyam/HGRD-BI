@@ -17,8 +17,8 @@
 | :---: | :---: |
 | ![Dashboard Placeholder](https://placehold.co/600x400/0a0f1d/ffffff?text=HGRD+BI+Dashboard+Glow+UI) | ![Chat Placeholder](https://placehold.co/600x400/0a0f1d/ffffff?text=Gemini+AI+Chatbot+Interface) |
 
-*   **Production Deployment URL:** `https://hgrd-bi-saas.vercel.app` (Placeholder)
-*   **API Gateway URL:** `https://api.hgrd-bi.com` (Placeholder)
+*   **Production Deployment URL:** `https://hgrd-bi.vercel.app` 
+*   **API Gateway URL:** `https://hgrd-bi.onrender.com` 
 
 ---
 
@@ -186,9 +186,9 @@ We recommend the following verification path to test the application's capabilit
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
-*   **Author**: Marsal Shyam
-*   **Project Link**: [https://github.com/MarsalShyam/HGRD-BI](https://github.com/MarsalShyam/HGRD-BI)
-*   **LinkedIn**: [Marsal Shyam](https://linkedin.com/in/placeholder)
+*   **Author**: Shyam Kumar
+*   **Project Link**: [https://github.com/MarsalShyam/HGRD-BI/tree/main/AI_Tech_Innovators/AI_Tech_Innovators](https://github.com/MarsalShyam/HGRD-BI/tree/main/AI_Tech_Innovators/AI_Tech_Innovators)
+*   **LinkedIn**: [Marsal Shyam](https:www.linkedin.com/in/shyam-kumar-99bb0133b)
 
 ---
 

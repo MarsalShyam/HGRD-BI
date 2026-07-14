@@ -67,7 +67,7 @@ const Header = () => {
                     </Link>
 
                     {/* Center: Center Tab Pages (Desktop) */}
-                    <div className="hidden lg:flex items-center justify-center flex-1 space-x-1">
+                    <div className="hidden lg:flex items-center justify-end  flex-1 space-x-1">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.path}
