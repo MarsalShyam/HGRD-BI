@@ -67,7 +67,7 @@ const ContactPage = () => {
                                                 type="text"
                                                 required
                                                 className="w-full p-2.5 border border-gray-300 rounded-lg text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                                                placeholder="John Doe"
+                                                placeholder="Shyam Kumar"
                                             />
                                         </div>
                                         <div className="space-y-1">
@@ -76,7 +76,7 @@ const ContactPage = () => {
                                                 type="email"
                                                 required
                                                 className="w-full p-2.5 border border-gray-300 rounded-lg text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-                                                placeholder="john@company.com"
+                                                placeholder="shyam@marsal.com"
                                             />
                                         </div>
                                     </div>
